@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My E-Commerce Shop</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        width: 450px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    h1 {
+        color: #333;
+    }
+
+    p {
+        color: #666;
+    }
+
+    .price {
+        font-size: 25px;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    #payBtn {
+        background: #ff4b4b;
+        color: white;
+        padding: 12px 20px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    #payBtn:hover {
+        background: #e33434;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <img src="JBL Tune 720BT - Wireless.jpg" alt="Product" height="300PX">
+
+    <h1>Premium Headphones</h1>
+
+    <p>High-quality sound with deep bass. 1-year warranty.</p>
+
+    <div class="price">₹ 999</div>
+
+    <button id="payBtn">Buy Now</button>
+</div>
+
+
+<!-- Razorpay Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+document.getElementById("payBtn").onclick = function () {
+
+    var options = {
+        "key": "rzp_test_YourKeyHere",     // 👉 Replace with your Razorpay Key
+        "amount": 99900,                   // 999 × 100 (paise)
+        "currency": "INR",
+        "name": "My E-Commerce Shop",
+        "description": "Premium Headphones Purchase",
+        "image": "https://via.placeholder.com/100x100.png",
+        
+        "handler": function (response) {
+            alert("Payment Successful!\nPayment ID: " + response.razorpay_payment_id);
+        },
+
+        "theme": {
+            "color": "#ff4b4b"
+        }
+    };
+
+    var payment = new Razorpay(options);
+    payment.open();
+}
+</script>
+
+</body>
+</html>
